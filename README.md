@@ -92,3 +92,13 @@ Open an [issue](https://github.com/nrlnb/vdmr-library/issues). Include the launc
 Copyright © 2026 nrlnb. The original VDMR Launcher code and documentation owned by nrlnb are licensed under the [MIT License](LICENSE). Third-party games, game assets, trademarks and dependencies are not relicensed and retain their respective terms.
 
 VDMR Launcher is a fan-made project, not an official release by the developers of Vivid Dead or Moon Rhapsody. Use only game content you have permission to access.
+
+
+## Support the original developer
+
+**Kosmic91** is the creator of both Vivid Dead and Moon Rhapsody. Please support the original development through the creator’s official pages:
+
+- [itch.io — Kosmic91](https://kosmic91.itch.io/)
+- [Patreon — Kosmic91](https://www.patreon.com/Kosmic91)
+
+These links lead directly to the original creator, not to VDMR Launcher.
