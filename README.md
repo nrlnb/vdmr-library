@@ -1,44 +1,68 @@
 # VDMR Launcher
 
-**A dedicated Windows launcher for Vivid Dead and Moon Rhapsody.**
+**One launcher for Vivid Dead and Moon Rhapsody.**
 
-VDMR brings game versions into one organized library, with a portable desktop interface and an update system designed to verify release integrity.
+Choose a game, manage its versions and launch it from one Windows desktop application.
 
-[View the latest release](https://github.com/nrlnb/vdmr-library/releases/latest) • Windows x64 • C# / .NET / WPF
+**[⬇ Download VDMR Launcher](https://github.com/nrlnb/vdmr-library/releases/latest)** · Windows x64 · Portable
 
-## Overview
+[Quick start](#quick-start) · [Features](#features) · [FAQ](#faq) · [Report a problem](https://github.com/nrlnb/vdmr-library/issues) · [Русский](#быстрый-старт)
 
-- Browse and manage supported game versions in one place.
-- Use local game packages and keep version-specific installations separate.
-- Download supported library content when it is available and authorized.
-- Receive signed launcher updates with integrity checks.
+## Quick start
 
-## Getting started
+1. Open the **[latest release](https://github.com/nrlnb/vdmr-library/releases/latest)**.
+2. In **Assets**, download **`Launcher-Cloud.zip`**.
+3. Confirm the package is from a trusted source, then extract the **entire ZIP** into a new folder.
+4. Open **Launcher.exe** from that folder.
+5. Choose your game and version. Use your existing authorized game files, or download available content through the launcher.
 
-1. Open the [Releases](https://github.com/nrlnb/vdmr-library/releases) page.
-2. Download `Launcher-Cloud.zip` from the current launcher release.
-3. Verify that the package comes from a trusted source before running it.
-4. Extract the **entire** archive to a dedicated folder. Keep `Launcher.exe` beside its accompanying files.
-5. Run `Launcher.exe` and choose your game and version.
+> [!IMPORTANT]
+> For a first installation, you only need the full launcher ZIP. Do not download the DLL, update metadata, source-code archives or older backup packages separately. Keep the extracted launcher files together.
 
-Access to private release assets requires authorized GitHub access. Older release files are not intended for new installations.
+## Features
 
-## Release assets
+- **Game library:** manage Vivid Dead and Moon Rhapsody in one place.
+- **Version selection:** keep different game versions in separate installations.
+- **Portable setup:** extract the launcher to a folder of your choice.
+- **Local and cloud content:** import existing game packages or download available authorized releases.
+- **Verified updates:** the launcher checks signed update information and file integrity.
 
-| File | Purpose |
+## FAQ
+
+**Which file should I download?**  
+`Launcher-Cloud.zip`. It contains the complete launcher. The other release files are for the update system or older builds.
+
+**Does the launcher include the games?**  
+The launcher and game files are separate. Availability depends on your library and access permissions.
+
+**Why can't I open a download link?**  
+This repository is private. Sign in to GitHub with an account that has authorized access.
+
+**Something is not working. What should I do?**  
+Make sure you extracted the whole archive and kept its files together. If the problem persists, open an [issue](https://github.com/nrlnb/vdmr-library/issues) with your launcher version, Windows version, error message and steps to reproduce it. Do not share passwords, tokens, private keys or personal save data.
+
+## Release files
+
+| File | What it is for |
 | --- | --- |
-| `Launcher-Cloud.zip` | Complete portable launcher distribution |
+| `Launcher-Cloud.zip` | **Full launcher for new users** |
 | `Launcher.dll` | Launcher update module |
 | `version.txt` | Signed update metadata |
-| `integrity-*.dat` | Signed inventory for the corresponding launcher build |
+| `integrity-*.dat` | Signed file inventory |
+| Older version files | Previous builds, not needed for a new installation |
 
 ## Security
 
-The current v3 release adds a signed SHA-256 inventory and Windows DLL search hardening. Verification helps detect unauthorized changes to trusted launcher updates. It does not guarantee that an untrusted first download is safe. Never bypass signature or integrity warnings, and do not disable antivirus protection.
+The v3 release uses a signed SHA-256 inventory and Windows DLL search hardening. Verification helps detect unauthorized changes to trusted launcher updates. It cannot guarantee that an untrusted first download is safe. Never bypass signature or integrity warnings or disable antivirus protection.
 
-## Feedback
+## Быстрый старт
 
-Use the [Issues](https://github.com/nrlnb/vdmr-library/issues) tab for bugs and feature requests. Include the launcher version, Windows version, and steps to reproduce the issue. Do not include passwords, tokens, private keys or personal save data.
+1. Открой [последний релиз](https://github.com/nrlnb/vdmr-library/releases/latest).
+2. Скачай `Launcher-Cloud.zip` из раздела **Assets**.
+3. Убедись, что архив получен из доверенного источника. Распакуй его полностью в отдельную папку.
+4. Запусти **Launcher.exe** и выбери игру и версию.
+
+Другие файлы релиза скачивать отдельно не нужно. Доступ к приватному репозиторию требуется для загрузки.
 
 ## Credits
 
