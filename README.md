@@ -1,65 +1,48 @@
 # VDMR Launcher
 
-**Vivid Dead & Moon Rhapsody — one library, multiple versions.**
+**An independent Windows launcher for Vivid Dead and Moon Rhapsody.**
 
-VDMR is an independent Windows launcher for organizing and launching game versions already stored on your computer.
+VDMR helps organize and launch your own locally stored copies of both games in one library.
 
-### [⬇ Download VDMR-Setup.exe · 5.0](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v5/VDMR-Setup.exe)
+### [⬇ Download VDMR Launcher](https://github.com/nrlnb/vdmr-library/releases/latest)
 
 Windows 10 (1809+) / 11 x64 · Per-user installer · [MIT License](LICENSE)
 
-[Installation](#installation) | [Local game versions](#local-game-versions) | [Release files](#release-files) | [Troubleshooting](#troubleshooting) | [Русский](#инструкция-на-русском)
+[Installation](#installation) | [Security](#security) | [Troubleshooting](#troubleshooting) | [Русский](#инструкция-на-русском)
 
 > [!IMPORTANT]
-> **Bring your own game files.**
+> **Launcher only.**
 >
-> VDMR is a launcher, not a game distribution service. Obtain Vivid Dead and Moon Rhapsody separately from authorized sources before adding them to your library. Game downloads through GitHub are being discontinued. GitHub Releases are reserved for the launcher itself and its updates. No game files are included in the installer.
-
-> [!CAUTION]
-> **Unofficial copies**
->
-> Use the release page linked above as the project's launcher download source. Do not trust reuploads or installers simply because they use the VDMR name. Verify the origin of the package before the first launch.
+> VDMR does not distribute Vivid Dead or Moon Rhapsody. Obtain your game files directly from the original developer, Kosmic91, through [itch.io](https://kosmic91.itch.io/) or [Patreon](https://www.patreon.com/Kosmic91). Then add your local copy to VDMR. GitHub Releases are reserved for the launcher and its updates.
 
 ## Installation
 
-1. Download [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v5/VDMR-Setup.exe) from the [launcher release](https://github.com/nrlnb/vdmr-library/releases/tag/launcher-v5). Review [first-install verification](#security) before opening it.
-2. Choose a folder, optionally enable the desktop shortcut and click **Install**. The runtime is included; no separate .NET installation is needed. The default location does not require administrator rights.
-3. Obtain your game files separately and extract them if necessary.
-4. Open **VDMR Launcher**, select the correct game tab and use **Add version** to add your local copy. Select the imported version and click **Play**.
-
-## Local game versions
-
-- Vivid Dead and Moon Rhapsody can be organized in the same library.
-- The launcher does not grant ownership of games or access to paid releases. Obtain each version separately from its original developer or another authorized source.
-- Previously installed local copies can remain in your library. Keep a backup of your saves before switching versions.
-- You can play an already prepared local copy offline.
-- Older launcher builds may still display a Download button; remote game download support is being discontinued. Use local files instead.
-
-## Updating the launcher
-
-Use the launcher's verified update mechanism or download a verified current installer from GitHub Releases. Updates apply to VDMR Launcher, not to Vivid Dead or Moon Rhapsody. Keep your local games, settings and saves separate from the application files.
-
-If you are updating from 4.0, open **Settings → Game files → Check and install**. Wait for the restart message, then close and reopen the launcher. To remove the unused bundled GitHub CLI files as well, run the verified 5.0 installer in the same folder. No GitHub account is required.
+1. Download **VDMR-Setup.exe** from the [latest launcher release](https://github.com/nrlnb/vdmr-library/releases/latest). Review [first-install verification](#security) before opening it.
+2. Choose a folder, optionally enable the desktop shortcut and click **Install**. The runtime is included; the default location does not require administrator rights.
+3. Obtain your game files from the original developer and extract them if necessary.
+4. Open VDMR Launcher, select the appropriate game tab, use **Add version** to add your local copy and click **Play**.
 
 ## What the launcher does
 
-- Organizes local Vivid Dead and Moon Rhapsody versions in one library.
-- Keeps different game installations separate.
-- Launches versions you have already obtained and added locally.
-- Verifies signed launcher update metadata and checks file integrity.
-- Keeps settings, user-added games and save backups outside the application folder.
+- Organizes local installations of Vivid Dead and Moon Rhapsody in one library.
+- Keeps separate game installations, settings and save backups.
+- Launches your locally added games, including offline use where supported by the game itself.
+- Checks signed launcher update metadata and file integrity.
+
+## Launcher updates
+
+Use the launcher's verified update mechanism or obtain the latest verified installer from GitHub Releases. Updates apply to VDMR Launcher, not to the games. Keep local games, settings and saves separate from the application files.
 
 ## Release files
 
 | File | Description |
 | :--- | :--- |
-| **VDMR-Setup.exe** | Windows installer for a new installation, repair or upgrade. |
-| VDMR-Setup.exe.sig and VDMR-Publisher.pub | Optional pre-installation verification materials. |
+| **VDMR-Setup.exe** | Windows launcher installer for a new installation, repair or upgrade. |
+| VDMR-Setup.exe.sig and VDMR-Publisher.pub | Pre-installation verification materials. |
 | Launcher.dll | Launcher update module. |
 | version.txt | Signed module update metadata. |
-| setup-update.dat | Signed version, expiry, size and digest for the installer. |
-| integrity-*.dat | Signed inventory of files for the corresponding launcher build. |
-| Previous-version packages | Older launcher builds retained for reference; not the recommended installation. |
+| setup-update.dat | Signed installer update metadata. |
+| integrity-*.dat | Signed inventory for the corresponding launcher build. |
 | Source code (zip/tar.gz) | GitHub-generated repository snapshots, not the launcher package. |
 
 ## Security
@@ -94,42 +77,21 @@ Proceed only if the expected release and key are trusted and verification succee
 </details>
 
 > [!WARNING]
-> **Security alerts**
->
-> If the launcher reports an invalid signature or integrity mismatch, stop and obtain a verified copy. Do not disable your antivirus or bypass Windows security warnings. Report unexpected detections or verification errors. Only import game files from sources you trust.
+> If the launcher reports an invalid signature or integrity mismatch, stop and obtain a verified copy. Do not disable your antivirus or bypass Windows security warnings. Only import game files from sources you trust.
 
 ## Troubleshooting
 
-### The launcher does not open
-
-- Run the verified installer again to repair the application files.
-- Check whether the package is complete and from the correct release.
-- If it still fails, report the error with the launcher version and Windows version.
-
-### A game version is missing
-
-- Obtain the game version separately and add your local copy using **Add version**.
-- Check that the selected folder contains the complete game files and that you have enough disk space.
-- Do not use the legacy GitHub game download option.
-
-### How do I update or reinstall?
-
-Use the launcher's verified update mechanism or obtain a verified current release. Back up your game saves, settings and local packages before reinstalling. Do not manually replace the signed update files with older or unofficial copies.
-
-### How do I report a bug or suggest a feature?
-
-Open an [issue](https://github.com/nrlnb/vdmr-library/issues). Include the launcher version, Windows version, exact error and reproduction steps. Screenshots are useful. Never include passwords, tokens, private keys or personal save data.
+- **Launcher does not open:** run the verified installer again to repair the application files.
+- **Cannot add a game:** check that your local folder contains the full game files and that enough disk space is available.
+- **Report a bug:** open an [issue](https://github.com/nrlnb/vdmr-library/issues) with your launcher and Windows versions, exact error and reproduction steps. Never include passwords, tokens, private keys or personal save data.
 
 ## Инструкция на русском
 
-**Важно:** VDMR Launcher предназначен только для организации и запуска уже скачанных игр. Игры не входят в установщик. Загрузка игровых версий через GitHub прекращается; GitHub используется только для самого лаунчера и его обновлений.
+VDMR Launcher — независимый лаунчер для Vivid Dead и Moon Rhapsody. Здесь распространяется только лаунчер и его обновления. Игры нужно получить у оригинального разработчика на [itch.io](https://kosmic91.itch.io/) или [Patreon](https://www.patreon.com/Kosmic91).
 
-1. Скачай [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v5/VDMR-Setup.exe) и прочитай [раздел о проверке](#security).
-2. Выбери папку, при желании добавь ярлык на рабочий стол и нажми **Установить**.
-3. Скачай нужную версию игры отдельно из разрешённого источника и при необходимости распакуй её.
-4. Открой лаунчер, выбери Vivid Dead или Moon Rhapsody, нажми **Add version**, добавь локальную копию и нажми **Play**.
-
-Для обновления лаунчера используй встроенную проверку обновлений или актуальный проверенный установщик из GitHub Releases. Установленные игры и сохранения не нужно скачивать заново. При смене версии сделай резервную копию сохранений.
+1. Скачай **VDMR-Setup.exe** из [актуального релиза](https://github.com/nrlnb/vdmr-library/releases/latest) и прочитай [раздел о проверке](#security).
+2. Установи лаунчер.
+3. Добавь свою локальную копию игры через **Add version** и нажми **Play**.
 
 ## License & credits
 
@@ -137,13 +99,12 @@ Games by [Kosmic91](https://kosmic91.itch.io/). Launcher by [nrlnb](https://gith
 
 Copyright © 2026 nrlnb. The original VDMR Launcher code and documentation owned by nrlnb are licensed under the [MIT License](LICENSE). Third-party games, game assets, trademarks and dependencies are not relicensed and retain their respective terms.
 
-VDMR Launcher is a fan-made project, not an official release by the developers of Vivid Dead or Moon Rhapsody. Use only game content you have permission to access.
+VDMR Launcher is a fan-made project, not an official release by the developer of Vivid Dead or Moon Rhapsody.
 
 ## Support the original developer
 
-**Kosmic91** is the creator of both Vivid Dead and Moon Rhapsody. Please support the original development through the creator's official pages:
-
 - [itch.io — Kosmic91](https://kosmic91.itch.io/)
 - [Patreon — Kosmic91](https://www.patreon.com/Kosmic91)
+- [Discord — Moonlight Crossing](https://discord.gg/K8EFDAq)
 
-These links lead directly to the original creator, not to VDMR Launcher.
+These links lead directly to the original creator's official pages and community.
