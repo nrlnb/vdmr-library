@@ -4,9 +4,9 @@
 
 VDMR is an independent Windows launcher for organizing and launching different game versions without keeping track of separate shortcuts and downloads manually.
 
-### [⬇ Download VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v4/VDMR-Setup.exe)
+### [⬇ Download VDMR-Setup.exe · 5.0](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v5/VDMR-Setup.exe)
 
-Windows 10/11 x64 · Per-user installer · [MIT License](LICENSE)
+Windows 10 (1809+) / 11 x64 · Per-user installer · [MIT License](LICENSE)
 
 [Installation](#installation) | [Release files](#release-files) | [Troubleshooting](#troubleshooting) | [Report an issue](https://github.com/nrlnb/vdmr-library/issues) | [Русский](#инструкция-на-русском)
 
@@ -22,7 +22,7 @@ Windows 10/11 x64 · Per-user installer · [MIT License](LICENSE)
 
 ## Installation
 
-1. Download [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v4/VDMR-Setup.exe) from the [launcher release](https://github.com/nrlnb/vdmr-library/releases/tag/launcher-v4). Review [first-install verification](#security) before opening it.
+1. Download [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v5/VDMR-Setup.exe) from the [launcher release](https://github.com/nrlnb/vdmr-library/releases/tag/launcher-v5). Review [first-install verification](#security) before opening it.
 2. Choose a folder, optionally enable the desktop shortcut and click **Install**. The default location does not require administrator rights.
 3. Open **VDMR Launcher**, choose a game and version, and click **Download**. After verification, click **Play**. Public downloads work without a GitHub account.
 4. To play an installed copy offline, keep **Settings → Game files → Auto** selected.
@@ -33,6 +33,12 @@ Windows 10/11 x64 · Per-user installer · [MIT License](LICENSE)
 | **Moon Rhapsody** | 3.1.3, 3.1.2, 3.1.1, 3.0.3, 3.0.0, 2.2, 2.1.4, 1.3.1 |
 
 Allow at least 3 GB of free space when preparing a game. The installer and the [game data](https://github.com/nrlnb/vdmr-library/releases/tag/games-v1) are separate releases.
+
+## Updating from 4.0
+
+Open **Settings → Game files → Check and install**. Wait for the restart message, then close and reopen the launcher. Check that the settings page says **v5.0**. Your downloaded games stay in place.
+
+This update removes GitHub sign-in from the launcher. The in-app update changes the module only. To remove the unused bundled GitHub CLI files as well, run the verified 5.0 installer in the same folder. It also lets you create a desktop shortcut. No GitHub account is required.
 
 ## What the launcher does
 
@@ -50,7 +56,8 @@ Allow at least 3 GB of free space when preparing a game. The installer and the [
 | VDMR-Setup.exe.sig and VDMR-Publisher.pub | Optional pre-installation verification materials. |
 | *.vdpart | Shared game data. The launcher fetches the parts needed by your selection. |
 | Launcher.dll | Launcher update module. |
-| version.txt | Signed update metadata. |
+| version.txt | Signed module update metadata. |
+| setup-update.dat | Signed version, expiry, size and digest for the installer. |
 | integrity-*.dat | Signed inventory of files for the corresponding build. |
 | Previous-version packages | Older builds retained for reference; not the recommended installation. |
 | Source code (zip/tar.gz) | GitHub-generated repository snapshots, not the launcher package. |
@@ -115,9 +122,13 @@ Open an [issue](https://github.com/nrlnb/vdmr-library/issues). Include the launc
 
 ## Инструкция на русском
 
-1. Скачай [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v4/VDMR-Setup.exe) и прочитай [раздел о проверке](#security).
+1. Скачай [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v5/VDMR-Setup.exe) и прочитай [раздел о проверке](#security).
 2. Выбери папку, при желании добавь ярлык на рабочий стол и нажми **Установить**.
 3. Открой лаунчер, выбери игру и версию, нажми **Скачать**. После проверки файлов нажми **Играть**.
+
+**Обновление с 4.0**. Открой **Настройки → Файлы игр → Проверить и установить**. После сообщения о готовности закрой и снова открой лаунчер. В настройках появится **v5.0**. Игры заново скачивать не нужно.
+
+Кнопка входа в GitHub убрана. Обновление из 4.0 заменяет только модуль программы. Чтобы удалить и оставшиеся файлы GitHub CLI или добавить ярлык на рабочий стол, запусти проверенный установщик 5.0 и выбери прежнюю папку.
 
 Для публичных загрузок вход в GitHub не нужен. Для игры без сети оставь режим **Настройки → Файлы игр → Авто**. При смене версии сделай резервную копию сохранений.
 
