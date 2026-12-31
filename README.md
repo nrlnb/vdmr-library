@@ -4,9 +4,9 @@
 
 VDMR is an independent Windows launcher for organizing and launching different game versions without keeping track of separate shortcuts and downloads manually.
 
-### [⬇ Download the launcher](https://github.com/nrlnb/vdmr-library/releases/latest)
+### [⬇ Download VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v4/VDMR-Setup.exe)
 
-Windows x64 · Portable release · [MIT License](LICENSE)
+Windows 10/11 x64 · Per-user installer · [MIT License](LICENSE)
 
 [Installation](#installation) | [Release files](#release-files) | [Troubleshooting](#troubleshooting) | [Report an issue](https://github.com/nrlnb/vdmr-library/issues) | [Русский](#инструкция-на-русском)
 
@@ -16,17 +16,23 @@ Windows x64 · Portable release · [MIT License](LICENSE)
 > Use the release page linked above as the project's download source. Do not trust reuploads or installers simply because they use the VDMR name. Verify the origin of the package before the first launch.
 
 > [!IMPORTANT]
-> **Only one archive is needed for a new installation.**
+> **One installer includes the runtime.**
 >
-> Download Launcher-Cloud.zip from Assets. The separate DLL, metadata and previous builds are not needed for setup. This repository is currently private; downloads require authorized access.
+> Download **VDMR-Setup.exe**. No separate .NET installation, DLL downloads or ZIP extraction are needed. Game files are downloaded separately.
 
 ## Installation
 
-1. Open the [latest launcher release](https://github.com/nrlnb/vdmr-library/releases/latest).
-2. Expand **Assets** and download **Launcher-Cloud.zip**.
-3. Extract the entire archive to a folder on your preferred drive. Do not run the executable from inside the ZIP.
-4. Open **Launcher.exe**.
-5. Choose a game and version in the library. Import an existing authorized game copy or download available content through the launcher.
+1. Download [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v4/VDMR-Setup.exe) from the [launcher release](https://github.com/nrlnb/vdmr-library/releases/tag/launcher-v4). Review [first-install verification](#security) before opening it.
+2. Choose a folder, optionally enable the desktop shortcut and click **Install**. The default location does not require administrator rights.
+3. Open **VDMR Launcher**, choose a game and version, and click **Download**. After verification, click **Play**. Public downloads work without a GitHub account.
+4. To play an installed copy offline, keep **Settings → Game files → Auto** selected.
+
+| Game | Available versions |
+| :--- | :--- |
+| **Vivid Dead** | 0.4.1, 0.4, 0.3.3, 0.3, 0.2.1, 0.2, 0.1.3 |
+| **Moon Rhapsody** | 3.1.3, 3.1.2, 3.1.1, 3.0.3, 3.0.0, 2.2, 2.1.4, 1.3.1 |
+
+Allow at least 3 GB of free space when preparing a game. The installer and the [game data](https://github.com/nrlnb/vdmr-library/releases/tag/games-v1) are separate releases.
 
 ## What the launcher does
 
@@ -34,13 +40,15 @@ Windows x64 · Portable release · [MIT License](LICENSE)
 - Keeps different game installations separate.
 - Supports local packages and available authorized cloud downloads.
 - Verifies signed update metadata and checks file integrity.
-- Runs from an extracted folder as a portable desktop app.
+- Keeps settings, user-added games and save backups outside the application folder.
 
 ## Release files
 
 | File | Description |
 | :--- | :--- |
-| **Launcher-Cloud.zip** | Complete launcher package; download this for a new installation. |
+| **VDMR-Setup.exe** | Windows installer for a new installation, repair or upgrade. |
+| VDMR-Setup.exe.sig and VDMR-Publisher.pub | Optional pre-installation verification materials. |
+| *.vdpart | Shared game data. The launcher fetches the parts needed by your selection. |
 | Launcher.dll | Launcher update module. |
 | version.txt | Signed update metadata. |
 | integrity-*.dat | Signed inventory of files for the corresponding build. |
@@ -49,7 +57,34 @@ Windows x64 · Portable release · [MIT License](LICENSE)
 
 ## Security
 
-The v3 build includes a signed SHA-256 file inventory and Windows DLL search hardening. These checks help protect trusted installations against unauthorized update changes. The first download still needs an independently trusted source; the presence of a hash alone is not proof of authenticity.
+VDMR checks signed metadata and the SHA-256 inventory at startup, then verifies each prepared game. These checks protect an existing installation. They cannot establish trust in the first executable on their own.
+
+<details>
+<summary>Verify the installer before opening it with Windows PowerShell</summary>
+
+This build has a detached ECDSA P-256 signature, without a Windows Authenticode certificate. Windows may show an unknown publisher. Obtain the publisher key fingerprint independently from the maintainer, outside this GitHub account. If you have no trusted fingerprint, stop. A fingerprint copied only from this page would not protect against a compromised repository.
+
+Save the installer, its .sig and the public .pub file in one folder. Open Windows PowerShell in that folder, compare your independently trusted fingerprint with the one in the command, and run the following check. It does not launch the installer.
+
+```powershell
+$ErrorActionPreference='Stop'
+$root=(Get-Location).Path
+$public=Join-Path $root 'VDMR-Publisher.pub'
+$file=Join-Path $root 'VDMR-Setup.exe'
+if((Get-FileHash -LiteralPath $public -Algorithm SHA256).Hash -ne '4043CDAC15FEA8B8C98647BF328DA05EA418530A3D19283B8FB934383F82BF80'){throw 'Untrusted public key'}
+$key=[Security.Cryptography.CngKey]::Import([IO.File]::ReadAllBytes($public),[Security.Cryptography.CngKeyBlobFormat]::EccPublicBlob)
+$verifier=[Security.Cryptography.ECDsaCng]::new($key)
+$stream=[IO.File]::OpenRead($file)
+try{
+ $verifier.HashAlgorithm=[Security.Cryptography.CngAlgorithm]::Sha256
+ if(!$verifier.VerifyData($stream,[IO.File]::ReadAllBytes("$file.sig"))){throw 'Invalid installer signature'}
+ 'VDMR signature verified'
+}finally{$stream.Dispose();$verifier.Dispose();$key.Dispose()}
+```
+
+Proceed only if the expected release and key are trusted and verification succeeds.
+
+</details>
 
 > [!WARNING]
 > **Security alerts**
@@ -60,15 +95,15 @@ The v3 build includes a signed SHA-256 file inventory and Windows DLL search har
 
 ### The launcher does not open
 
-- Extract the full archive into a new folder. Keep Launcher.exe and all accompanying files together.
+- Run the verified installer again to repair the application files.
 - Check whether the package is complete and from the correct release.
 - If it still fails, report the error with the launcher version and Windows version.
 
 ### A download is unavailable
 
-- Confirm that your GitHub account has access to this repository.
+- Check your connection to GitHub Releases and the free space on the selected drive.
 - Check that the selected game or version is actually available in your library.
-- Game files are separate from the launcher and may require authorized access.
+- The 13 game data files are managed by the launcher. Avoid renaming or merging them.
 
 ### How do I update or reinstall?
 
@@ -80,14 +115,15 @@ Open an [issue](https://github.com/nrlnb/vdmr-library/issues). Include the launc
 
 ## Инструкция на русском
 
-1. Открой [последний релиз](https://github.com/nrlnb/vdmr-library/releases/latest).
-2. В разделе **Assets** скачай **Launcher-Cloud.zip**.
-3. Проверь источник и распакуй весь архив в отдельную папку.
-4. Запусти **Launcher.exe**, выбери игру и версию.
+1. Скачай [VDMR-Setup.exe](https://github.com/nrlnb/vdmr-library/releases/download/launcher-v4/VDMR-Setup.exe) и прочитай [раздел о проверке](#security).
+2. Выбери папку, при желании добавь ярлык на рабочий стол и нажми **Установить**.
+3. Открой лаунчер, выбери игру и версию, нажми **Скачать**. После проверки файлов нажми **Играть**.
 
-Остальные файлы релиза для первой установки не нужны. При ошибке проверки подписи или целостности не запускай подозрительные файлы.
+Для публичных загрузок вход в GitHub не нужен. Для игры без сети оставь режим **Настройки → Файлы игр → Авто**. При смене версии сделай резервную копию сохранений.
 
 ## License & credits
+
+Games by [Kosmic91](https://kosmic91.itch.io/). Launcher by [nrlnb](https://github.com/nrlnb).
 
 Copyright © 2026 nrlnb. The original VDMR Launcher code and documentation owned by nrlnb are licensed under the [MIT License](LICENSE). Third-party games, game assets, trademarks and dependencies are not relicensed and retain their respective terms.
 
