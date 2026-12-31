@@ -108,3 +108,9 @@ VDMR Launcher is a fan-made project, not an official release by the developer of
 - [Discord — Moonlight Crossing](https://discord.gg/K8EFDAq)
 
 These links lead directly to the original creator's official pages and community.
+
+## Planned: Mod Manager
+
+A dedicated Mod Manager is in development. It will let users create and install compatible local mod patches while keeping original game files intact. Game files must be obtained separately from the original developer.
+
+**В разработке:** менеджер модов для создания и установки совместимых патчей на локальную копию игры без изменения оригинала.
