@@ -6,6 +6,15 @@ VDMR helps organize and launch your own locally stored copies of both games in o
 
 ### [⬇ Download VDMR Launcher](https://github.com/nrlnb/vdmr-library/releases/latest)
 
+> [!WARNING]
+> **Windows SmartScreen / Unknown publisher**
+>
+> VDMR Launcher 8.0.0 does not yet have a Windows Authenticode certificate, so Windows may display an unknown-publisher or SmartScreen warning. This warning alone is not a malware detection. The installer has a separate ECDSA signature; [verify the file before running it](#security). Do not disable your security software.
+>
+> **SHA-256 (VDMR-Setup.exe, 8.0.0):** `C21D07F3FAF15CA9FE987F78B1AF362B67D1437638D04EFC52B19358ADAC4530`
+>
+> **Русский:** сертификата Authenticode пока нет, поэтому Windows может показать «Неизвестный издатель» или предупреждение SmartScreen. Проверка файла описана в [разделе Security](#security).
+
 Windows 10 (1809+) / 11 x64 · Per-user installer · [MIT License](LICENSE)
 
 [Installation](#installation) | [Security](#security) | [Troubleshooting](#troubleshooting) | [Русский](#инструкция-на-русском)
