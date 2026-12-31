@@ -17,26 +17,46 @@ VDMR helps organize and launch your own locally stored copies of both games in o
 
 Windows 10 (1809+) / 11 x64 · Per-user installer · [MIT License](LICENSE)
 
-[Installation](#installation) | [Security](#security) | [Troubleshooting](#troubleshooting) | [Русский](#инструкция-на-русском)
+[Preview](#preview) | [Features](#what-the-launcher-does) | [Mod Manager](#mod-manager) | [Installation](#installation) | [Security](#security) | [Русский](#инструкция-на-русском)
 
 > [!IMPORTANT]
 > **Launcher only.**
 >
 > VDMR does not distribute Vivid Dead or Moon Rhapsody. Obtain your game files directly from the original developer, Kosmic91, through [itch.io](https://kosmic91.itch.io/) or [Patreon](https://www.patreon.com/Kosmic91). Then add your local copy to VDMR. GitHub Releases are reserved for the launcher and its updates.
 
+## Preview
+
+| Vivid Dead | Moon Rhapsody |
+| :---: | :---: |
+| ![Vivid Dead animated launcher interface](docs/media/vivid-dead.gif) | ![Moon Rhapsody animated launcher interface](docs/media/moon-rhapsody.gif) |
+
+*Actual VDMR 8.0.0 interface previews with an example local library.*
+
 ## Installation
 
 1. Download **VDMR-Setup.exe** from the [latest launcher release](https://github.com/nrlnb/vdmr-library/releases/latest). Review [first-install verification](#security) before opening it.
 2. Choose a folder, optionally enable the desktop shortcut and click **Install**. The runtime is included; the default location does not require administrator rights.
-3. Obtain your game files from the original developer and extract them if necessary.
-4. Open VDMR Launcher, select the appropriate game tab, use **Add version** to add your local copy and click **Play**.
+3. Obtain your game files from the original developer. VDMR accepts local folders and supported archives.
+4. Select the appropriate game tab and click **Add versions**. Choose your local files, prepare a copy if needed, and click **Play**.
 
 ## What the launcher does
 
-- Organizes local installations of Vivid Dead and Moon Rhapsody in one library.
-- Keeps separate game installations, settings and save backups.
-- Launches your locally added games, including offline use where supported by the game itself.
-- Checks signed launcher update metadata and file integrity.
+- **Local game library:** organize Vivid Dead and Moon Rhapsody in one place; import folders, ZIP/7z archives, multiple local installations and VDMR packs.
+- **Version management:** search, filter, favorite, verify, rebuild or remove launcher-managed copies.
+- **Mod Manager:** create compatible `.vdmod` patches from an original and modified local copy, or install an existing patch.
+- **Saves and backups:** back up selected save folders and restore to a separate folder. Different editions may share game saves.
+- **Animated interface:** game-themed scenes and progress animations, with improved animation behavior in 8.0.0 during transfers and focus changes.
+- **Arcade:** a maze for Vivid Dead and fishing for Moon Rhapsody, including play during local import operations.
+- **Multilingual UI:** English, Russian and additional languages.
+- **Launcher updates:** signed update metadata and SHA-256 integrity checks.
+
+## Mod Manager
+
+![VDMR 8.0.0 Mod Manager](docs/media/mod-manager.png)
+
+Create a `.vdmod` package by comparing a clean local game folder and your modified copy. The launcher checks compatibility against the selected game build and prepares a separate modified copy without changing the original files. Use **Add mod** next to a compatible installed version, or open the dedicated Mod Manager tab.
+
+Only use mod packages from sources you trust. A checksum can confirm integrity and compatibility, not the safety of executable files.
 
 ## Launcher updates
 
@@ -100,7 +120,9 @@ VDMR Launcher — независимый лаунчер для Vivid Dead и Moo
 
 1. Скачай **VDMR-Setup.exe** из [актуального релиза](https://github.com/nrlnb/vdmr-library/releases/latest) и прочитай [раздел о проверке](#security).
 2. Установи лаунчер.
-3. Добавь свою локальную копию игры через **Add version** и нажми **Play**.
+3. Добавь свою локальную копию игры через **Add versions**, при необходимости подготовь копию и нажми **Play**.
+
+В VDMR 8.0.0 доступны импорт папок и архивов, менеджер версий, резервные копии сохранений, мини-игры и готовый **Mod Manager** для создания и установки совместимых локальных патчей.
 
 ## License & credits
 
@@ -118,8 +140,3 @@ VDMR Launcher is a fan-made project, not an official release by the developer of
 
 These links lead directly to the original creator's official pages and community.
 
-## Planned: Mod Manager
-
-A dedicated Mod Manager is in development. It will let users create and install compatible local mod patches while keeping original game files intact. Game files must be obtained separately from the original developer.
-
-**В разработке:** менеджер модов для создания и установки совместимых патчей на локальную копию игры без изменения оригинала.
